@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strava Food Previews – nastavení</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <img src="icon-48.png" alt="" width="32" height="32">
+      <h1>Strava Food Previews</h1>
+      <span id="saved" class="saved" aria-live="polite">Uloženo ✓</span>
+    </header>
+
+    <a id="welcomeBanner" class="banner" href="#" hidden>👋 Nový tu? Přečti si krátký úvod (30 s)</a>
+
+    <section class="card status" id="status" aria-label="Aktuální stav">
+      <div id="statusCredit" class="status-line">💳 Kredit: <b>zatím neznámý</b></div>
+      <div id="statusDays" class="status-line"></div>
+      <div id="statusSeen" class="muted">Údaje se načítají, když otevřeš Strava.cz.</div>
+      <button id="openStrava" class="primary">Otevřít Strava.cz</button>
+    </section>
+
+    <section class="card">
+      <h2>🖼️ Fotky jídel</h2>
+      <label class="row"><span>Ukazovat fotky jídel<small>Fotka vedle každého oběda; klikem se zvětší.</small></span>
+        <input type="checkbox" class="switch" data-key="photos"></label>
+      <label class="row"><span>Zvětšit při najetí myší<small>Velký náhled bez klikání.</small></span>
+        <input type="checkbox" class="switch" data-key="hoverPreview"></label>
+      <label class="row"><span>Fotky i u polévek<small>Polévky jdou hůř najít, výsledky bývají horší.</small></span>
+        <input type="checkbox" class="switch" data-key="soups"></label>
+    </section>
+
+    <section class="card">
+      <h2>👍 Hodnocení jídel</h2>
+      <label class="row"><span>Palec nahoru / dolů u jídel<small>Pozná se na první pohled: zelené = chci, červené = nechci. Ukládá se jen ve tvém prohlížeči.</small></span>
+        <input type="checkbox" class="switch" data-key="ratings"></label>
+      <div class="buttons">
+        <button id="exportRatings">Exportovat</button>
+        <button id="importRatings">Importovat</button>
+        <button id="clearRatings" class="danger">Smazat vše</button>
+        <input id="importFile" type="file" accept="application/json" hidden>
+      </div>
+      <div id="ratingsInfo" class="muted"></div>
+    </section>
+
+    <section class="card">
+      <h2>💳 Hlídání kreditu</h2>
+      <label class="row"><span>Upozornit na nízký kredit<small>Červená lišta ve Stravě + upozornění (max. 1× denně).</small></span>
+        <input type="checkbox" class="switch" data-key="credit.enabled"></label>
+      <div id="creditBox">
+        <div class="slider-head">
+          <span>Upozornit, když kredit klesne pod</span>
+          <b id="thresholdText">–</b>
+        </div>
+        <input id="threshold" type="range" min="10" max="1000" step="1" value="100">
+        <div class="chips">
+          <button data-chip="1">1 jídlo</button>
+          <button data-chip="5">týden (5 jídel)</button>
+          <button data-chip="20">měsíc (20 jídel)</button>
+          <button data-chip="auto">výchozí</button>
+        </div>
+        <div id="mealPriceInfo" class="muted"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>⏰ Upozornění na neobjednané jídlo</h2>
+      <label class="row"><span>Připomenout, když nemám objednáno<small>Přijde až těsně před uzávěrkou, ne den dopředu.</small></span>
+        <input type="checkbox" class="switch" data-key="reminder.enabled"></label>
+      <div id="reminderBox">
+        <div class="grid">
+          <label>Objednávky se zavírají
+            <span class="inline">
+              <select data-key="reminder.closeDaysBefore" data-type="number">
+                <option value="0">ve stejný den</option>
+                <option value="1">1 pracovní den předem</option>
+                <option value="2">2 pracovní dny předem</option>
+                <option value="3">3 pracovní dny předem</option>
+              </select>
+              <span>v</span>
+              <input type="time" data-key="reminder.closeTime">
+            </span>
+          </label>
+          <label>Upozornit
+            <span class="inline">
+              <input type="number" min="0.5" max="48" step="0.5" data-key="reminder.leadHours" data-type="number" class="short">
+              <span>hodin před uzávěrkou</span>
+            </span>
+          </label>
+          <label>Neupozorňovat dřív než
+            <span class="inline"><input type="time" data-key="reminder.notBefore"></span>
+          </label>
+        </div>
+        <div id="reminderExample" class="example"></div>
+        <div class="muted">Uzávěrku najdeš u své jídelny (O jídelně). Svátky rozšíření nezná.</div>
+        <div class="buttons"><button id="testNotify">Poslat zkušební upozornění</button></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>⚙️ Ostatní</h2>
+      <label class="row"><span>Lišta se stavem ve Stravě<small>Malá lišta vlevo dole: kredit a neobjednané dny.</small></span>
+        <input type="checkbox" class="switch" data-key="statusBar"></label>
+      <div class="buttons"><button id="showWelcome">Zobrazit úvod</button></div>
+    </section>
+
+    <p class="muted foot">Upozornění vycházejí z posledního načtení Strava.cz v tomto prohlížeči. Když objednáš jinde (třeba v mobilu), otevři Stravu, ať se stav obnoví.</p>
+  </main>
+  <script src="core.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

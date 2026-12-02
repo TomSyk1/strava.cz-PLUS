@@ -6,14 +6,3 @@ A browser extension for Chromium-based browsers and Mozilla Firefox - Food photo
 ---
 
 ## Firefox & chromium browser support.
-
-```text
-strava-food-previews/
-├── chromium/
-│   ├── manifest.json
-│   ├── content.js
-│   └── background.js
-└── firefox/
-    ├── manifest.json
-    ├── content.js
-    └── background.js

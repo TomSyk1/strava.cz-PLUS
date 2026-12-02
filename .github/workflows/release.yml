@@ -3,7 +3,7 @@ name: Release
 
 on:
   push:
-    tags: ["v*"]
+    tags: ["v*", "V*"]
 
 permissions:
   contents: write
@@ -16,7 +16,7 @@ jobs:
 
       - name: Check manifest versions match the tag
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${GITHUB_REF_NAME#[vV]}"
           for dir in firefox chromium; do
             test -f "$dir/manifest.json" || { echo "::error::$dir/manifest.json not found"; exit 1; }
             V="$(jq -r .version "$dir/manifest.json")"

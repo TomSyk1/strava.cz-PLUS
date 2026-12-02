@@ -1,0 +1,36 @@
+# Pushing a tag like v3.1.0 builds both zips and attaches them to a GitHub Release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check manifest versions match the tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          for dir in firefox chromium; do
+            test -f "$dir/manifest.json" || { echo "::error::$dir/manifest.json not found"; exit 1; }
+            V="$(jq -r .version "$dir/manifest.json")"
+            [ "$V" = "$VERSION" ] || { echo "::error::$dir/manifest.json version is $V, tag is $VERSION"; exit 1; }
+          done
+
+      - name: Package
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir dist
+          (cd firefox  && zip -r -X "../dist/strava-cz-plus-firefox-v${VERSION}.zip"  . -x "*.DS_Store")
+          (cd chromium && zip -r -X "../dist/strava-cz-plus-chromium-v${VERSION}.zip" . -x "*.DS_Store")
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true

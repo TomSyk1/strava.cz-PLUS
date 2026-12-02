@@ -12,15 +12,6 @@ Unofficial Firefox & Chromium extension for [Strava.cz](https://app.strava.cz/) 
 - **Firefox:** [addons.mozilla.org](https://addons.mozilla.org/) or load the zip from [Releases](../../releases) via `about:debugging`
 - **Chrome / Edge / Brave:** unzip the `chrome` zip from [Releases](../../releases), open `chrome://extensions`, enable Developer mode → Load unpacked
 
-## Develop
-
-Node.js ≥ 18, no dependencies.
-
-```bash
-npm test
-npm run build   # dist/*.zip for Firefox and Chromium
-```
-
 ## Notes
 
 - Strava doesn't show the ordering deadline, so you set it in the extension.

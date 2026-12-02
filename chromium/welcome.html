@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vítej ve Strava Food Previews</title>
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <main>
+    <img src="icon-96.png" alt="" width="72" height="72">
+    <h1>Vítej ve Strava Food Previews 🍽️</h1>
+    <p class="lead">Do Strava.cz přidá fotky jídel, hlídání kreditu, upozornění na neobjednané obědy a hodnocení jídel. Funguje to samo, nic složitého nastavovat nemusíš.</p>
+
+    <ol class="steps">
+      <li>
+        <h2>1. Otevři Strava.cz a přihlas se</h2>
+        <p>Vedle jídel se objeví <b>fotky</b>. Kliknutím na fotku ji <b>zvětšíš</b>, šipkami ‹ › přepneš na jinou. Když je fotka špatná, dej <b>Zakázat tuhle fotku</b> – a už se neukáže.</p>
+      </li>
+      <li>
+        <h2>2. Hodnoť jídla 👍 👎</h2>
+        <p>Vpravo u každého oběda jsou dva palce. <b>Zelené</b> jídlo chceš, <b>červené</b> ne – při objednávání to poznáš na první pohled. Hodnocení zůstává jen ve tvém prohlížeči.</p>
+      </li>
+      <li>
+        <h2>3. Nastav si kredit a upozornění</h2>
+        <p>Klikni na ikonu rozšíření v liště prohlížeče. Posuvníkem určíš, <b>pod kolik Kč</b> ti má přijít upozornění na nízký kredit. Zapnout můžeš i <b>připomenutí neobjednaného jídla</b> – přijde krátce před uzávěrkou, ne den dopředu.</p>
+      </li>
+    </ol>
+
+    <div class="tip">
+      <b>Tip:</b> Uzávěrku objednávek si nastav podle své jídelny (výchozí je <i>den předem ve 14:00</i>). Upozornění vycházejí z posledního načtení Strava.cz, takže po objednávce v mobilu otevři Stravu, ať se stav obnoví.
+    </div>
+
+    <div class="tip privacy">
+      <b>Soukromí:</b> Kvůli fotkám se názvy jídel vyhledávají přes Bing (případně DuckDuckGo a Wikimedia Commons). Tvoje přihlášení, zůstatek, hodnocení ani nastavení se nikam neposílají – zůstávají ve tvém prohlížeči.
+    </div>
+
+    <div class="buttons">
+      <button id="goStrava" class="primary">Otevřít Strava.cz</button>
+      <button id="goSettings">Nastavení</button>
+    </div>
+    <p class="muted">Ikonu rozšíření si můžeš připnout: v prohlížeči klikni na puzzle 🧩 a vedle Strava Food Previews na špendlík.</p>
+  </main>
+  <script src="core.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Strava Food Previews",
+  "version": "3.1.0",
+  "description": "Fotky jídel, hlídání kreditu, upozornění na neobjednané obědy a hodnocení jídel na Strava.cz",
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "96": "icon-96.png",
+    "128": "icon-128.png"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.bing.com/*",
+    "https://duckduckgo.com/*",
+    "https://commons.wikimedia.org/*"
+  ],
+  "action": {
+    "default_title": "Strava Food Previews",
+    "default_popup": "settings.html",
+    "default_icon": {
+      "16": "icon-16.png",
+      "32": "icon-32.png",
+      "48": "icon-48.png"
+    }
+  },
+  "options_ui": {
+    "page": "settings.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.strava.cz/*"
+      ],
+      "js": [
+        "core.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "minimum_chrome_version": "116",
+  "background": {
+    "service_worker": "sw.js"
+  }
+}
